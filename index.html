@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <!-- Тэмдэгтийн кодчилол UTF-8 -->
+    <meta charset="UTF-8">
+    
+    <!-- Мобайл төхөөрөмжид зориулсан responsive тохиргоо -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Вэбсайтын гарчиг -->
+    <title>Нэвтрэх Систем</title>
+    
+    <!-- CSS файл холбох -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Бүх формыг агуулах үндсэн контейнер -->
+    <div class="container">
+        
+        <!-- ================================
+             НЭВТРЭХ ФОРМ
+             ================================ -->
+        
+        <!-- Нэвтрэх форм, анхдагч байдлаар харагдана (active класстай) -->
+        <div id="loginForm" class="form-container active">
+            <!-- Гарчиг -->
+            <h2>Нэвтрэх</h2>
+            
+            <!-- Мессеж харуулах хэсэг (анхдагчаар нуугдсан) -->
+            <div id="loginMessage" class="message"></div>
+            
+            <!-- Нэвтрэх форм, submit дарахад handleLogin функц дуудагдана -->
+            <form onsubmit="handleLogin(event)">
+                <!-- И-мэйл оруулах хэсэг -->
+                <div class="input-group">
+                    <label for="loginEmail">И-мэйл</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                
+                <!-- Нууц үг оруулах хэсэг -->
+                <div class="input-group">
+                    <label for="loginPassword">Нууц үг</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                
+                <!-- Нэвтрэх товч -->
+                <button type="submit" class="btn">Нэвтрэх</button>
+            </form>
+            
+            <!-- Нууц үг мартсан холбоос -->
+            <div class="link">
+                <a onclick="showForm('forgot')">Нууц үг мартсан?</a>
+            </div>
+            
+            <!-- Бүртгүүлэх хуудас руу шилжих холбоос -->
+            <div class="link">
+                Бүртгэлгүй юу? <a onclick="showForm('register')">Бүртгүүлэх</a>
+            </div>
+        </div>
+
+        <!-- ================================
+             БҮРТГҮҮЛЭХ ФОРМ
+             ================================ -->
+        
+        <!-- Бүртгүүлэх форм (анхдагчаар нуугдсан) -->
+        <div id="registerForm" class="form-container">
+            <!-- Гарчиг -->
+            <h2>Бүртгүүлэх</h2>
+            
+            <!-- Мессеж харуулах хэсэг -->
+            <div id="registerMessage" class="message"></div>
+            
+            <!-- Бүртгүүлэх форм, submit дарахад handleRegister функц дуудагдана -->
+            <form onsubmit="handleRegister(event)">
+                <!-- Нэр оруулах -->
+                <div class="input-group">
+                    <label for="registerName">Нэр</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                
+                <!-- И-мэйл оруулах -->
+                <div class="input-group">
+                    <label for="registerEmail">И-мэйл</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                
+                <!-- Нууц үг оруулах (хамгийн багадаа 6 тэмдэгт) -->
+                <div class="input-group">
+                    <label for="registerPassword">Нууц үг</label>
+                    <input type="password" id="registerPassword" required minlength="6">
+                </div>
+                
+                <!-- Нууц үг давтах (хамгийн багадаа 6 тэмдэгт) -->
+                <div class="input-group">
+                    <label for="registerConfirmPassword">Нууц үг давтах</label>
+                    <input type="password" id="registerConfirmPassword" required minlength="6">
+                </div>
+                
+                <!-- Бүртгүүлэх товч -->
+                <button type="submit" class="btn">Бүртгүүлэх</button>
+            </form>
+            
+            <!-- Нэвтрэх хуудас руу буцах холбоос -->
+            <div class="link">
+                Бүртгэлтэй юу? <a onclick="showForm('login')">Нэвтрэх</a>
+            </div>
+        </div>
+
+        <!-- ================================
+             НУУЦ ҮГ МАРТСАН ФОРМ
+             ================================ -->
+        
+        <!-- Нууц үг сэргээх форм (анхдагчаар нуугдсан) -->
+        <div id="forgotForm" class="form-container">
+            <!-- Гарчиг -->
+            <h2>Нууц үг сэргээх</h2>
+            
+            <!-- Мессеж харуулах хэсэг -->
+            <div id="forgotMessage" class="message"></div>
+            
+            <!-- Нууц үг сэргээх форм, submit дарахад handleForgotPassword функц дуудагдана -->
+            <form onsubmit="handleForgotPassword(event)">
+                <!-- И-мэйл оруулах -->
+                <div class="input-group">
+                    <label for="forgotEmail">И-мэйл</label>
+                    <input type="email" id="forgotEmail" required>
+                </div>
+                
+                <!-- Илгээх товч -->
+                <button type="submit" class="btn">Илгээх</button>
+            </form>
+            
+            <!-- Нэвтрэх хуудас руу буцах холбоос -->
+            <div class="link">
+                <a onclick="showForm('login')">Нэвтрэх хуудас руу буцах</a>
+            </div>
+        </div>
+
+        <!-- ================================
+             ТАВТАЙ МОРИЛ ХУУДАС
+             ================================ -->
+        
+        <!-- Амжилттай нэвтэрсний дараа харагдах хуудас (анхдагчаар нуугдсан) -->
+        <div id="welcomePage" class="form-container">
+            <div class="welcome">
+                <!-- Мэндчилгээ гарчиг -->
+                <h2>Тавтай морил!</h2>
+                
+                <!-- Хэрэглэгчийн мэдээлэл харуулах хэсэг -->
+                <div class="user-info">
+                    <!-- Хэрэглэгчийн нэр (JavaScript-ээр автоматаар бөглөгдөнө) -->
+                    <p><strong>Нэр:</strong> <span id="userName"></span></p>
+                    
+                    <!-- Хэрэглэгчийн и-мэйл (JavaScript-ээр автоматаар бөглөгдөнө) -->
+                    <p><strong>И-мэйл:</strong> <span id="userEmail"></span></p>
+                </div>
+                
+                <!-- Гарах товч, дарахад handleLogout функц дуудагдана -->
+                <button class="btn" onclick="handleLogout()">Гарах</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript файл холбох -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Батболд",
+      "email": "batbold@example.com",
+      "password": "123456"
+    },
+    {
+      "id": "2",
+      "name": "Сарангэрэл",
+      "email": "sarangerel@example.com",
+      "password": "password123"
+    },
+    {
+      "id": "2a2b",
+      "name": "Temuulen",
+      "email": "neoisneo07@gmail.com",
+      "password": "Temka1"
+    }
+  ],
+  "note": "Энэ файл нь зөвхөн жишээ. Одоогийн код localStorage ашигладаг тул энэ файл шаардлагагүй. Хэрэв backend сервер хэрэгтэй бол JSON Server эсвэл бусад backend ашиглаж болно."
+}
